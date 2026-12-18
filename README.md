@@ -1,7 +1,7 @@
 # Arithmetic filtration geometry
 
 This is an attempt to localize a central definition in Alpöge's proofs (published
-at [https://math.mit.edu/~drew/alpoge-anon-claude/]) in a simple repo.
+at https://math.mit.edu/~drew/alpoge-anon-claude/) in a simple repo.
 This analysis is coming from `project-10`, although the same structure is present across all projects.
 The naming is a little different since my Sol named the definitions a little differently from Andrew Sutherland's Claude,
 in his version, the name is `ArithmeticGaussianGeometry`.

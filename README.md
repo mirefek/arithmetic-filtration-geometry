@@ -1,5 +1,11 @@
 # Arithmetic filtration geometry
 
+This is an attempt to localize a central definition in Alpöge's proofs (published
+at [https://math.mit.edu/~drew/alpoge-anon-claude/]) in a simple repo.
+This analysis is coming from `project-10`, although the same structure is present across all projects.
+The naming is a little different since my Sol named the definitions a little differently from Andrew Sutherland's Claude,
+in his version, the name is `ArithmeticGaussianGeometry`.
+
 Start with the [structure and its fields](ArithmeticFiltrationGeometry/Geometry.lean#L35)
 and the [short applications](ArithmeticFiltrationGeometry.lean). This standalone Lean
 library extracts the definition from Project 10 at revision `66d5bb1`. Its only direct

@@ -1,0 +1,12 @@
+Arithmetic filtration geometry
+
+Original Lean source from Project 10
+Copyright 2026 Levent Alpöge
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This selection adapts the renamed Project 10 sources. It reorganizes
+definitions, adds documentation and examples, and omits longer proofs.
+The cross-reference to ArithmeticGaussianGeometry uses the naming in
+the readable edition, copyright 2026 Andrew V. Sutherland.
+
+Mathlib is a separate dependency under the Apache License, Version 2.0.

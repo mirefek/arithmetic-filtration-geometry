@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arithmetic filtration geometry — definition dependencies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#253247;background:#f6f8fb;font:15px/1.5 system-ui,sans-serif}
+header{padding:18px 24px 12px;background:white;border-bottom:1px solid #dfe5ec}h1{font-size:23px;margin:0 0 4px;line-height:1.3}
+p{margin:4px 0 12px}.subtitle{font-size:13px;color:#526173;margin:0}.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 24px;background:white;border-bottom:1px solid #dfe5ec}
+button,input,select{font:inherit}button,select,input[type="search"]{padding:6px 10px;border:1px solid #becbd9;border-radius:5px;background:white;color:#253247}button{cursor:pointer}button:hover{background:#e8eff6}button:disabled{opacity:.5;cursor:default}
+label{display:flex;align-items:center;gap:5px;font-size:13px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:calc(100vh - 163px);min-height:340px}
+#canvas{overflow:auto;background:#fafbfd;overscroll-behavior:contain}#canvas svg{display:block}
+aside{padding:16px;overflow:auto;background:white;border-left:1px solid #dfe5ec}aside h2{font-size:16px;margin:0 0 8px}aside h3{font-size:13px;margin:16px 0 6px}aside p,aside li{font-size:13px;overflow-wrap:anywhere}ul{list-style:none;padding:0;margin:0}li{margin:3px 0}
+a{color:#245e94}code{font:12px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.link{border:0;background:none;color:#245e94;text-align:left;padding:2px 0;font:12px ui-monospace,Consolas,monospace;overflow-wrap:anywhere;max-width:100%}.link:hover{text-decoration:underline;background:none}.parent{color:#b94a36;font-weight:600}
+#selectedTitle{overflow-wrap:anywhere;font-size:15px}.declaration-doc{white-space:pre-wrap;font-size:14px;line-height:1.55}.source-links{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;margin:6px 0 12px}.source-links a{overflow-wrap:anywhere}.muted{color:#64748b}#search{width:245px}#status{font-size:12px;color:#526173}details{margin-top:16px;font-size:12px;color:#526173}summary{cursor:pointer}
+@media(max-width:850px){.workspace{grid-template-columns:1fr;height:auto}#canvas{height:65vh}aside{border-left:0;border-top:1px solid #dfe5ec}}
+</style></head>
+<body><header><h1>Arithmetic filtration geometry · definition dependencies</h1><p class="subtitle">__SUBTITLE__</p></header>
+<div class="toolbar">
+<label>View <select id="mode"><option value="structures">Structures &amp; classes</option><option value="all">All definitions</option><option value="inheritance">Inheritance only</option></select></label>
+<input id="search" type="search" placeholder="Find a declaration…" aria-label="Find a declaration">
+<label><input id="redundant" type="checkbox"> Include transitive edges</label>
+<label><input id="instances" type="checkbox" checked> Instances</label>
+<button id="focus" disabled>Focus on neighbors</button><button id="reset">Reset</button>
+<label>Zoom <input id="zoom" type="range" min="10" max="175" value="65" step="5"></label><button id="fit">Fit width</button><button id="save">Save SVG</button>
+<span id="status"></span></div>
+<div class="workspace"><main id="canvas" aria-label="Dependency graph"></main><aside id="panel"></aside></div>
+<script>
+const data = __GRAPH_DATA__;
+__LAYOUT_CODE__
+const $=id=>document.getElementById(id);
+let selected=null,focus=false,view;
+function connected(id){return data.edges.filter(e=>e.source===id||e.target===id);}
+function setZoom(value){
+  const svg=$("canvas").querySelector("svg");if(!svg||!view)return;
+  svg.style.width=(view.width*value/100)+"px";svg.style.height=(view.height*value/100)+"px";
+}
+function fit(){const value=Math.max(10,Math.min(175,Math.floor($("canvas").clientWidth/view.width*100)));$("zoom").value=value;setZoom(value);}
+function update(){
+  let subset=null;
+  if(focus&&selected){subset=new Set([selected,...connected(selected).flatMap(e=>[e.source,e.target])]);}
+  view=graph(focus?"all":$("mode").value,focus||$("redundant").checked,$("instances").checked,subset);
+  $("canvas").innerHTML=view.svg;
+  $("status").textContent=view.nodes.length+" nodes · "+view.edges.length+" edges";
+  for(const g of $("canvas").querySelectorAll(".node")){
+    g.addEventListener("click",event=>{event.stopPropagation();choose(g.dataset.id,false);});g.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();choose(g.dataset.id,false);}});
+  }
+  setZoom(Number($("zoom").value));highlight();panel();
+}
+function choose(id,scroll=true){
+  selected=id;
+  if(!view.nodes.some(n=>n.id===id)){
+    if(focus)focus=false;
+    $("mode").value="all";$("instances").checked=true;$("redundant").checked=true;update();
+  }else if(focus)update();
+  highlight();panel();
+  if(scroll){
+    const g=[...$("canvas").querySelectorAll(".node")].find(g=>g.dataset.id===id);
+    if(g)g.scrollIntoView({block:"center",inline:"center",behavior:"smooth"});
+  }
+}
+function clearSelection(){
+  if(!selected&&!focus)return;
+  selected=null;
+  if(focus){focus=false;update();fit();}
+  else{highlight();panel();}
+}
+function highlight(){
+  const q=$("search").value.trim().toLowerCase(), near=new Set(selected?[selected,...connected(selected).flatMap(e=>[e.source,e.target])]:[]);
+  for(const g of $("canvas").querySelectorAll(".node")){
+    const id=g.dataset.id,n=byId.get(id);
+    g.classList.toggle("selected",id===selected);
+    g.classList.toggle("match",!!q&&(n.id+" "+n.label).toLowerCase().includes(q));
+    g.classList.toggle("dim",!!selected&&!near.has(id));
+  }
+  for(const e of $("canvas").querySelectorAll(".edge")){
+    const active=!!selected&&(e.dataset.source===selected||e.dataset.target===selected);
+    e.classList.toggle("dim",!!selected&&!active);e.classList.toggle("active-edge",active);
+  }
+  $("focus").disabled=!selected;$("focus").textContent=focus?"Show whole graph":"Focus on neighbors";
+}
+function listLinks(edges,direction){
+  if(!edges.length)return '<p class="muted">None</p>';
+  return "<ul>"+edges.map(e=>{
+    const id=e[direction],n=byId.get(id);
+    return '<li><button class="link" data-jump="'+esc(id)+'">'+esc(n.label)+'</button>'+(e.kind==="extends"?' <span class="parent">'+(direction==="source"?"parent":"extension")+'</span>':'')+'</li>';
+  }).join("")+"</ul>";
+}
+function panel(){
+  const q=$("search").value.trim().toLowerCase();
+  let searchResults="";
+  if(q){
+    const matches=data.nodes.filter(n=>(n.id+" "+n.label).toLowerCase().includes(q));
+    searchResults="<h3>Search · "+matches.length+" matches</h3><ul>"+matches.slice(0,35).map(n=>'<li><button class="link" data-jump="'+esc(n.id)+'">'+esc(n.label)+'</button> <span class="muted">'+esc(n.module)+'</span></li>').join("")+"</ul><hr>";
+  }
+  let html="";
+  if(selected){
+    const n=byId.get(selected),out=data.edges.filter(e=>e.source===selected),inc=data.edges.filter(e=>e.target===selected);
+    const doc=n.docstring?'<p class="declaration-doc">'+esc(n.docstring)+'</p>':'<p class="declaration-doc muted">No docstring in the Lean source.</p>';
+    const path=n.file.split("/").map(encodeURIComponent).join("/");
+    const line="#L"+n.line;
+    const source='<div class="source-links"><a href="../'+esc(path+line)+'" target="_blank" rel="noopener">Lean source · '+esc(n.file.split("/").pop())+':'+n.line+'</a><a href="https://github.com/mirefek/arithmetic-filtration-geometry/blob/main/'+esc(path+line)+'" target="_blank" rel="noopener">GitHub ↗</a></div>';
+    html+='<h2 id="selectedTitle">'+esc(n.label)+'</h2>'+doc+source+'<p><code>'+esc(n.id)+'</code></p><p class="muted">'+esc(n.kind)+' · '+esc(n.module)+'</p>'+searchResults;
+    html+='<h3>Direct dependencies ('+inc.length+')</h3>'+listLinks(inc,"source")+'<h3>Direct dependents ('+out.length+')</h3>'+listLinks(out,"target");
+  }else if(q){
+    html=searchResults;
+  }else{
+    html='<h2>Explore the geometry</h2><p>Choose a structure to see its dependencies and dependents. Arrows flow from the basic definitions at the top to their users below.</p><ul>'+["AdelicModel","GaussianModel","RankModule","LocalLattices","RealFiltration","Premodule","ValuedModule"].map(n=>'<li><button class="link" data-jump="'+n+'">'+n+'</button></li>').join("")+'</ul><p>Use <b>All definitions</b> for the complete graph, and <b>Inheritance only</b> for the parent structures.</p>';
+  }
+  html+='<details'+(!selected&&!q?' open':'')+'><summary>How dependencies are defined</summary><p>'+esc(data.description)+' </p></details>';
+  $("panel").innerHTML=html;
+  for(const b of $("panel").querySelectorAll("[data-jump]"))b.addEventListener("click",()=>choose(b.dataset.jump));
+}
+$("canvas").addEventListener("click",event=>{if(!event.target.closest(".node"))clearSelection();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")clearSelection();});
+$("mode").addEventListener("change",()=>{selected=null;focus=false;$("redundant").checked=false;update();fit();});
+$("redundant").addEventListener("change",update);$("instances").addEventListener("change",update);
+$("search").addEventListener("input",()=>{highlight();panel();});
+$("search").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=$("search").value.toLowerCase(),n=data.nodes.find(n=>n.label.toLowerCase()===q)||data.nodes.find(n=>n.id.toLowerCase().includes(q));if(n)choose(n.id);}});
+$("focus").addEventListener("click",()=>{focus=!focus;update();fit();});
+$("reset").addEventListener("click",()=>{selected=null;focus=false;$("search").value="";update();fit();});
+$("zoom").addEventListener("input",()=>setZoom(Number($("zoom").value)));
+$("fit").addEventListener("click",fit);
+$("save").addEventListener("click",()=>{const blob=new Blob([view.svg],{type:"image/svg+xml"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="arithmetic-filtration-"+$("mode").value+".svg";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+update();fit();
+</script></body></html>

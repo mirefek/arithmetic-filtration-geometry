@@ -1,36 +1,91 @@
 # Arithmetic filtration geometry
 
-This is an attempt to localize a central definition in Alpöge's proofs (published
-at https://math.mit.edu/~drew/alpoge-anon-claude/) in a simple repo.
-This analysis is coming from `project-10`, although the same structure is present across all projects.
-The naming is a little different since my Sol named the definitions a little differently from Andrew Sutherland's Claude,
-in his version, the name is `ArithmeticGaussianGeometry`.
+This is a standalone reading project for the arithmetic filtration geometry
+in Alpöge's proofs (published at
+<https://math.mit.edu/~drew/alpoge-anon-claude/>).
 
-Start with the [structure and its fields](ArithmeticFiltrationGeometry/Geometry.lean#L35)
-and the [short applications](ArithmeticFiltrationGeometry.lean). This standalone Lean
-library extracts the definition from Project 10 at revision `66d5bb1`. Its only direct
-dependency is Mathlib. The independent readable edition calls the same structure
-`ArithmeticProofFramework.ArithmeticGaussianGeometry`.
+The previous edition extracted `ArithmeticFiltrationGeometry` from Project 10.
+Andrew Sutherland's readable edition calls it `ArithmeticGaussianGeometry`.
+This edition follows the refactored [abc-lean](https://github.com/lsernau/abc-lean)
+at revision `6b1a33c`, where the corresponding structure is **`AdelicModel K`**.
+It extends `GaussianModel K` over a number field and includes height data
+on definable subspaces. Its special fibre is derived from the local lattices.
 
-**Proof status.** This is a reading edition. Each omitted proof is marked with
-`sorry`, including the construction of the binary input model, the passage to
-an arithmetic geometry, and the existence of a degree theory. Some definitions
-use classical choice applied to existence statements. A successful build checks
-the statements and the included proof steps. Use `#print axioms` to see whether
-a particular result depends on an omission.
+This edition extracts the definitions of the model, its special fibre, degrees
+and the entropy of information points, together with the principal theorem
+statements. It follows the original source module hierarchy and docstrings.
+The extraction uses elaborated dependencies to remove unrelated declarations
+and proof-only developments. Longer proofs and longer proof fields in data
+definitions are marked with `sorry`. Short proofs needed for the definitions
+remain. The original docstrings also refer to theorems and developments in
+the full abc-lean project.
 
-**Comparison with Project 10.** The standalone library contains all 142 source
-declarations identified by following the structure's dependencies through
-types, constructors and definition bodies, excluding theorem proofs. Including
-the related material, 326 shared declarations were checked against the compiled
-original. All their elaborated types matched, including the constructor types
-that encode structure fields. The 145 definition bodies in this comparison
-matched after erasing proof terms and ignoring binder names and metadata.
+The root [ArithmeticFiltrationGeometry.lean](ArithmeticFiltrationGeometry.lean)
+also states `AdelicModel.nonempty` with its construction omitted. Results in
+this reading edition may depend on omitted proofs.
+
+## Read the mathematics
+
+- [Adelic/Defs.lean](src/New/Model/Adelic/Defs.lean) defines the model and explains
+  the analogy with Hermitian vector bundles and Arakelov degree.
+- [Gaussian/Model/Basic.lean](src/New/Model/Gaussian/Model/Basic.lean) defines
+  its Gaussian model, including the symmetry action and the filtration of
+  partition profiles.
+- [RankModule/Premodule.lean](src/New/Foundations/RankModule/Premodule.lean)
+  and [RankModule/Defs.lean](src/New/Foundations/RankModule/Defs.lean)
+  develop the underlying linear algebra with a real-valued dimension.
+- [Adelic/Lattices/Defs.lean](src/New/Model/Adelic/Lattices/Defs.lean)
+  provides local lattices, the global index and local pairings.
+- [Adelic/Reduction.lean](src/New/Model/Adelic/Reduction.lean) constructs the
+  Gaussian special fibre over the algebraic closure of a prime field.
+- [Degree/SlopeInequality.lean](src/New/Model/Adelic/Degree/SlopeInequality.lean)
+  explains the classical analogy in a concrete example and develops degrees,
+  the slope inequality and filtration heights.
+- [ModP/Family/Entropy.lean](src/New/ModP/Family/Entropy.lean) relates the
+  squared norm of an information point to Shannon entropy.
+
+## Analogy with classical arithmetic geometry
+
+| Classical arithmetic geometry | abc-lean |
+| --- | --- |
+| Vector space over a number field | `RankModule K` underlying `GaussianModel K` |
+| Dimension | Real-valued dimension, normalized to 1 at the unit coordinate |
+| Local integral lattice at a prime | `LocalLattices G 𝔭` |
+| Family of local lattices | `GlobalLattices G` |
+| Archimedean norm estimates | Hadamard-type matrix inequalities |
+| Logarithmic height of a subspace | `AdelicModel.η` |
+| Arakelov degree | `boxDeg`, `adelicDeg` |
+| Reduction modulo a prime | `AdelicModel.fibre` |
+
+This table summarizes the explanations in
+[Adelic/Defs.lean](src/New/Model/Adelic/Defs.lean),
+[Lattices/Defs.lean](src/New/Model/Adelic/Lattices/Defs.lean) and
+[Degree/SlopeInequality.lean](src/New/Model/Adelic/Degree/SlopeInequality.lean).
+
+## Dependency graphs
+
+- [Interactive graph](docs/dependency-graph.html)
+- [Structure dependencies](docs/structure-dependencies.svg)
+- [Structure inheritance](docs/structure-inheritance.svg)
+- [All definitions, with redundant edges hidden](docs/definition-dependencies-reduced.svg)
+- [All definition dependencies](docs/definition-dependencies.svg)
+
+Arrows point from dependencies to their users. Red dashed arrows indicate
+structure extension. Select a declaration to see its docstring, Lean source,
+dependencies and dependents.
+
+The graphs use Lean’s compiled declaration types, definition bodies and resolved
+source references. They cover the definitions retained in this compact edition.
 
 ## Build and explore
 
-With Elan installed, run the following in this directory. The toolchain and
-manifest pin Lean 4.34.1 and the Mathlib revision used by Project 10.
+The only direct dependency is Mathlib. The original source revision of
+abc-lean uses Lean 4.36.0. The project now uses Lean **4.38.0-rc2** and
+Mathlib revision `5318d0d18f53ecc81b2eb95f2ee316198d1e29e5`, which uses
+the same Lean toolchain. The dependency revisions are recorded in
+[lake-manifest.json](lake-manifest.json).
+The project builds with this toolchain. Warnings for intentionally omitted
+proofs are expected.
 
 ```sh
 export LEAN_NUM_THREADS=6
@@ -38,76 +93,25 @@ lake exe cache get
 lake build
 ```
 
-The cache command is only needed on a fresh checkout. Open this directory as
-the Lean workspace. In a separate Lean file, try the following.
+With the project built, the following commands show some central declarations.
 
 ```lean
 import ArithmeticFiltrationGeometry
 
-open ArithmeticProofFramework
-
-#print ArithmeticFiltrationGeometry
-#check GaussianFiltrationModel.chain
-#check ArithmeticFiltrationGeometry.reduceSubobject_mapIntegerMatrix_comparison
-#check ResidueGeometry.distToZero_sq_eq_entropy
-#check ArithmeticFiltrationGeometry.distToZero_sq_reduce_eq_entropy
-#check ArithmeticFiltrationGeometry.weighted_residue_image_defect_lt_top
-#print axioms exists_geometry_with_degree
+#print AdelicModel
+#check GaussianModel
+#check LocalLattices
+#check GlobalLattices.index
+#check AdelicModel.fibre
+#check AdelicModel.boxDeg
+#check AdelicModel.height
+#check AdelicModel.nonempty
+#check ModP.norm_info_sq
 ```
 
-## From a random variable to a filtration
+The graph generator requires Python 3 and Node.js. After a successful build, run
+`python3 tools/graph/generate.py` from the repository. The option
+`--source-only` regenerates the source-reference diagrams before compilation.
 
-Take a variable `Z` depending on finitely many coordinates of a product of
-uniform finite alphabets. The fibers of `Z` form a partition. The map `F` of
-a Gaussian model sends the associated step family to a filtration `x` of
-subobjects. At two thresholds `a, b` the dimension of `x.step a ⊓ y.step b`
-gives the joint upper-tail mass of the pair. The squared distance between
-filtrations is the integral of the squared difference under this joint law.
-
-For this `x`, the law is centered Gaussian with variance `H(Z)`. In particular
-`distToZero x ^ 2 = H(Z)`, with entropy measured in nats. If `Z` determines
-`Y`, the squared distance between their images is `H(Z) − H(Y)`. Independent
-variables have zero metric pairing. See [Entropy](ArithmeticFiltrationGeometry/Entropy.lean)
-for the hypotheses and the triangle inequality through the joint variable.
-
-## What the arithmetic structure adds
-
-An `ArithmeticFiltrationGeometry` extends `GaussianFiltrationModel ℚ`. It
-requires density of the generated subobjects and a product law for disjoint
-supports. At every prime `p` it supplies two maps out of the rational model.
-
-* **Localization** sends a subobject into a completed integer model.
-  Multiplication by a nonzero integer acts there by a shift given by its
-  p-adic valuation. A lift of filtrations takes values in a metric lattice.
-* **Reduction** sends a subobject to a Gaussian model over an algebraic
-  closure of the field with `p` elements. It preserves dimensions and takes
-  each admissible partition step to its residue counterpart. Consequently
-  the filtration of `Z` still has squared distance `H(Z)` from zero after
-  reduction. The root module shows the Lean proof in two steps.
-
-For an integer matrix `t` and rational subobject `S`, applying `t` after
-localization gives a subobject of the localization of `t(S)`. Their relative
-dimension is the local map defect. The analogous defect after reduction
-is bounded by the local one. This comparison is the last field of the
-structure.
-
-[Degree](ArithmeticFiltrationGeometry/Degree.lean) describes additional
-data on a geometry. For generated `S`, the degree theory gives finiteness of
-the sum of local map defects weighted by `log p`. The last theorem in the
-root module deduces finiteness of the corresponding sum for reduction.
-The proof uses extended nonnegative reals so that infinity remains visible.
-
-## Where to find the definitions
-
-| Module | Main definitions |
-| --- | --- |
-| [Filtrations](ArithmeticFiltrationGeometry/Filtrations.lean) | Valued lattices, filtration steps, joint law, metric, scaling and centering |
-| [Subobjects](ArithmeticFiltrationGeometry/Subobjects.lean) | Admissible submodules, matrix images and preimages, generated subobjects, relative and total dimension |
-| [Partitions](ArithmeticFiltrationGeometry/Partitions.lean) | Product alphabets, admissibility, entropy profiles, matrix weights, coordinate renamings |
-| [GaussianModel](ArithmeticFiltrationGeometry/GaussianModel.lean) | Binary input model, Gaussian laws, actions, generating steps |
-| [LocalModel](ArithmeticFiltrationGeometry/LocalModel.lean) | Shifted lattices, completed integer model, filtration lift and ray pairing |
-| [Geometry](ArithmeticFiltrationGeometry/Geometry.lean) | Arithmetic structure, reduction of filtrations, local and weighted defects |
-| [Entropy](ArithmeticFiltrationGeometry/Entropy.lean) | Finite-coordinate variables, Gaussian variance, distances and independence |
-| [Degree](ArithmeticFiltrationGeometry/Degree.lean) | Degree theory, defect inequalities, reduction and metric comparisons |
-
-See [NOTICE](NOTICE) for attribution and [LICENSE](LICENSE) for the Apache 2.0 license.
+See [NOTICE](NOTICE), [ATTRIBUTION.md](ATTRIBUTION.md) and [LICENSE](LICENSE)
+for attribution and licensing.

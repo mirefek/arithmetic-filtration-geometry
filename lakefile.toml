@@ -1,11 +1,30 @@
 name = "arithmeticFiltrationGeometry"
 defaultTargets = ["ArithmeticFiltrationGeometry"]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.concreteInstances = false
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "Definitions"
+srcDir = "src"
+globs = ["Definitions.+"]
+
+[[lean_lib]]
+name = "Lib"
+srcDir = "src"
+globs = ["Lib.+"]
+
+[[lean_lib]]
+name = "New"
+srcDir = "src"
+globs = ["New.+"]
 
 [[lean_lib]]
 name = "ArithmeticFiltrationGeometry"
-leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }

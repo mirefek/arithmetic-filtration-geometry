@@ -1,12 +1,26 @@
-Arithmetic filtration geometry
+abc, Riemann, Vojta and related theorems, in Lean 4
+Copyright 2026 Anthropic, PBC
 
-Original Lean source from Project 10
-Copyright 2026 Levent Alpöge
-Licensed under the Apache License, Version 2.0 (see LICENSE).
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This selection adapts the renamed Project 10 sources. It reorganizes
-definitions, adds documentation and examples, and omits longer proofs.
-The cross-reference to ArithmeticGaussianGeometry uses the naming in
-the readable edition, copyright 2026 Andrew V. Sutherland.
+This product is a rewriting of the public Lean proof in the release of Alpöge et al. (https://math.mit.edu/~drew/alpoge-anon-claude/).
+The definitions in src/Definitions and the statements of the stronger forms in src/Theorems are adapted, with
+changes, from the statement files of that release, and lakefile.toml is adapted from it. The other Lean files were
+written with that release's proofs as a guide.
+The material from the release is included under Apache 2.0.
 
-Mathlib is a separate dependency under the Apache License, Version 2.0.
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+dependencies. The build tool fetches Mathlib and its dependencies from their public repositories at the revisions
+pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021
+mhuisi).
+
+Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
+(copyright the Mathlib authors, Apache License, Version 2.0).
+See ATTRIBUTION.md.
+
+This reading project selects the dependency modules of the adelic-model
+framework from abc-lean revision 6b1a33c. Selected definitions and their documentation
+are retained, with Lean and Mathlib compatibility adjustments. Longer
+proofs and proof-only developments are omitted.

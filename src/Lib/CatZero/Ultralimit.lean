@@ -1,6 +1,30 @@
-import Lib.CatZero.Embedding
+import Lib.CatZero
 
-/-! Selected declarations from abc-lean, with longer proofs omitted. -/
+/-!
+# Ultralimits of CAT(0) cones
+
+This file constructs the limits in which steps 5 (Digits) and 6 (Lift) work: filtrations with real
+jumps are rescaled limits of filtrations with integer jumps, and the filtration cone over a number
+field is compared with its reductions modulo larger and larger primes. In such limits bounded errors
+vanish after division by large scales (`Represents.inv_smul_of_dist_smul_le`).
+
+Let `X i` be CAT(0) cones (`CatZeroCone`) and `𝒰` an ultrafilter on the indices. The points of
+`Ultralimit 𝒰 X` are the families of bounded norm, identified when their distance tends to zero
+along `𝒰`: the metric ultralimit of the `X i`, pointed at their apexes. Bounded families, the
+metric, maps, completeness and the closed sets below use no more than distances and the base
+points. `Represents x ξ` says that `x` is such a family with class `ξ`. Main result (the last
+instance of the section "The cone"): the ultralimit is again a CAT(0) cone. Completeness holds as
+near points have uniformly near representatives (`Represents.exists_forall_dist_lt`), and the other
+axioms are equalities and weak inequalities, which pass to the limit. So do uniformly Lipschitz maps
+that preserve the apex ("Maps") and isometric actions that commute with scaling ("Isometric
+actions"). Ultralimits of families of sets are closed, if some function of the index tends to
+infinity along `𝒰` ("Limits of sets"), and a cone embeds in its ultrapower ("Constant
+families"). For cones of filtrations see `Lib.ValuedLattice.RealFiltration.LimitMap`.
+
+Reference: Alexander, Kapovitch, Petrunin, *Alexandrov geometry* (arXiv 1903.08539, preliminary
+version 1), 2019, 3.3, 3.6, 8.1.6; Bridson–Haefliger, *Metric Spaces of Non-Positive Curvature*,
+1999, I.5.
+-/
 
 open Filter Topology
 open scoped NNReal RealInnerProductSpace

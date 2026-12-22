@@ -1,7 +1,6 @@
-import New.Model.Adelic.Defs
-import New.Model.Adelic.Reduction
-import New.Model.Adelic.Degree.SlopeInequality
-import New.ModP.Family.Entropy
+import New.Model.Adelic
+import New.Model.Adelic.Degree
+import New.ModP.Entropy
 
 /-!
 # Arithmetic filtration geometry

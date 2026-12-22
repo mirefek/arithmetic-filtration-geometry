@@ -1,5 +1,7 @@
 # Attribution
 
+The source paths below refer to the original abc-lean modules before consolidation in this reading project.
+
 ## The release
 This project is a rewriting of the public Lean proof in the release of Alpöge et al. (<https://math.mit.edu/~drew/alpoge-anon-claude/>). The definitions in `src/Definitions` and the statements of the stronger forms in `src/Theorems` are adapted, with changes, from the statement files of that release, and `lakefile.toml` is adapted from it. The other Lean files were written with that release's proofs as a guide. The material from the release is included under Apache 2.0.
 

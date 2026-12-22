@@ -9,13 +9,13 @@ digraph DefinitionDependencies {
   n4 [label="ValuedLattice\nclass · ValuedLattice", tooltip="ValuedLattice", color="#28868c"];
   n5 [label="CatZeroCone.BusemannPairing\nstructure · Filtration", tooltip="CatZeroCone.BusemannPairing", color="#147d83"];
   n6 [label="FiltrationPairing\nstructure · Filtration", tooltip="FiltrationPairing", color="#147d83"];
-  n7 [label="PlaceModule\nstructure · Place", tooltip="PlaceModule", color="#31784f"];
-  n8 [label="PlaceModule.IntegralStructure\nstructure · Place", tooltip="PlaceModule.IntegralStructure", color="#31784f"];
-  n9 [label="RankModule\nstructure · RankModule", tooltip="RankModule", color="#306aa6"];
-  n10 [label="ValuedModule.Hom\nstructure · RankModule", tooltip="ValuedModule.Hom", color="#306aa6"];
-  n11 [label="ValuedModule.Reduction\nstructure · RankModule", tooltip="ValuedModule.Reduction", color="#306aa6"];
-  n12 [label="Premodule\nstructure · RankModule", tooltip="Premodule", color="#306aa6"];
-  n13 [label="ValuedModule\nstructure · RankModule", tooltip="ValuedModule", color="#306aa6"];
+  n7 [label="PlaceModule.IntegralStructure\nstructure · Place", tooltip="PlaceModule.IntegralStructure", color="#31784f"];
+  n8 [label="PlaceModule\nstructure · Place", tooltip="PlaceModule", color="#31784f"];
+  n9 [label="Premodule\nstructure · RankModule", tooltip="Premodule", color="#306aa6"];
+  n10 [label="ValuedModule\nstructure · RankModule", tooltip="ValuedModule", color="#306aa6"];
+  n11 [label="RankModule\nstructure · RankModule", tooltip="RankModule", color="#306aa6"];
+  n12 [label="ValuedModule.Hom\nstructure · RankModule", tooltip="ValuedModule.Hom", color="#306aa6"];
+  n13 [label="ValuedModule.Reduction\nstructure · RankModule", tooltip="ValuedModule.Reduction", color="#306aa6"];
   n14 [label="AdelicModel\nstructure · Adelic", tooltip="AdelicModel", color="#ba4b38"];
   n15 [label="LocalLattices\nstructure · Adelic", tooltip="LocalLattices", color="#ba4b38"];
   n16 [label="GaussianModel\nstructure · Gaussian", tooltip="GaussianModel", color="#947019"];
@@ -23,12 +23,12 @@ digraph DefinitionDependencies {
   n1 -> n0 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
   n16 -> n14 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
   n3 -> n2 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
-  n7 -> n15 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
   n8 -> n15 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
-  n12 -> n13 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
+  n7 -> n15 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
+  n9 -> n10 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
   n4 -> n3 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
+  n10 -> n8 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
+  n10 -> n11 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
   n13 -> n7 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
-  n13 -> n9 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
-  n11 -> n8 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
-  n11 -> n10 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
+  n13 -> n12 [color="#b94a36", style=dashed, arrowhead=empty, arrowsize=1, penwidth=2.1, weight=6];
 }

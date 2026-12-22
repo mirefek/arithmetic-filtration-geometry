@@ -12,11 +12,6 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 
 [[lean_lib]]
-name = "Definitions"
-srcDir = "src"
-globs = ["Definitions.+"]
-
-[[lean_lib]]
 name = "Lib"
 srcDir = "src"
 globs = ["Lib.+"]

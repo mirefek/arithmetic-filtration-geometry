@@ -13,12 +13,14 @@ on definable subspaces. Its special fibre is derived from the local lattices.
 
 This edition extracts the definitions of the model, its special fibre, degrees
 and the entropy of information points, together with the principal theorem
-statements. It follows the original source module hierarchy and docstrings.
+statements. Related source modules are consolidated by mathematical topic,
+with the explanatory module documentation and declaration docstrings from
+abc-lean retained.
 The extraction uses elaborated dependencies to remove unrelated declarations
 and proof-only developments. Longer proofs and longer proof fields in data
 definitions are marked with `sorry`. Short proofs needed for the definitions
-remain. The original docstrings also refer to theorems and developments in
-the full abc-lean project.
+remain. The original documentation also refers to file names, theorems and
+developments in the full abc-lean project.
 
 The root [ArithmeticFiltrationGeometry.lean](ArithmeticFiltrationGeometry.lean)
 also states `AdelicModel.nonempty` with its construction omitted. Results in
@@ -26,22 +28,22 @@ this reading edition may depend on omitted proofs.
 
 ## Read the mathematics
 
-- [Adelic/Defs.lean](src/New/Model/Adelic/Defs.lean) defines the model and explains
-  the analogy with Hermitian vector bundles and Arakelov degree.
-- [Gaussian/Model/Basic.lean](src/New/Model/Gaussian/Model/Basic.lean) defines
+- [Adelic.lean](src/New/Model/Adelic.lean) defines local and global lattices,
+  the model and its special fibre, and explains the analogy with Hermitian
+  vector bundles and Arakelov degree.
+- [Gaussian.lean](src/New/Model/Gaussian.lean) defines
   its Gaussian model, including the symmetry action and the filtration of
   partition profiles.
 - [RankModule/Premodule.lean](src/New/Foundations/RankModule/Premodule.lean)
-  and [RankModule/Defs.lean](src/New/Foundations/RankModule/Defs.lean)
+  and [RankModule.lean](src/New/Foundations/RankModule.lean)
   develop the underlying linear algebra with a real-valued dimension.
-- [Adelic/Lattices/Defs.lean](src/New/Model/Adelic/Lattices/Defs.lean)
-  provides local lattices, the global index and local pairings.
-- [Adelic/Reduction.lean](src/New/Model/Adelic/Reduction.lean) constructs the
-  Gaussian special fibre over the algebraic closure of a prime field.
-- [Degree/SlopeInequality.lean](src/New/Model/Adelic/Degree/SlopeInequality.lean)
+- [Place.lean](src/New/Foundations/Place.lean) and
+  [Place/IntegralStructure.lean](src/New/Foundations/Place/IntegralStructure.lean)
+  describe lattices at a place, their generic fibre, reduction and local pairings.
+- [Adelic/Degree.lean](src/New/Model/Adelic/Degree.lean)
   explains the classical analogy in a concrete example and develops degrees,
   the slope inequality and filtration heights.
-- [ModP/Family/Entropy.lean](src/New/ModP/Family/Entropy.lean) relates the
+- [ModP/Entropy.lean](src/New/ModP/Entropy.lean) relates the
   squared norm of an information point to Shannon entropy.
 
 ## Analogy with classical arithmetic geometry
@@ -58,9 +60,8 @@ this reading edition may depend on omitted proofs.
 | Reduction modulo a prime | `AdelicModel.fibre` |
 
 This table summarizes the explanations in
-[Adelic/Defs.lean](src/New/Model/Adelic/Defs.lean),
-[Lattices/Defs.lean](src/New/Model/Adelic/Lattices/Defs.lean) and
-[Degree/SlopeInequality.lean](src/New/Model/Adelic/Degree/SlopeInequality.lean).
+[Adelic.lean](src/New/Model/Adelic.lean) and
+[Adelic/Degree.lean](src/New/Model/Adelic/Degree.lean).
 
 ## Dependency graphs
 
